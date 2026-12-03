@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>De Nacht van de Zonnepit - 15de editie</title>
+  <!-- Google Fonts identiques à la maquette -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Caveat:wght@600;700&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #291001;
+      --gold: #f2a72e;
+      --gold-hover: #ffb947;
+      --beige-card: #c5a37e;
+      --orange-card-start: #f06418;
+      --orange-card-end: #d94808;
+      --text-light: #ffffff;
+      --text-dark: #291001;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    a, button {
+      font-family: inherit;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* --- BARRE DE NAVIGATION DORÉE --- */
+    .navbar {
+      background-color: var(--gold);
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+      padding: 18px 40px;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar .nav-link {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--text-dark);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.55rem;
+      letter-spacing: 0.5px;
+      transition: transform 0.2s, opacity 0.2s;
+      position: relative;
+      padding: 4px 2px;
+    }
+
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active {
+      opacity: 0.82;
+      transform: translateY(-2px);
+    }
+
+    .navbar .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: var(--text-dark);
+      border-radius: 2px;
+    }
+
+    /* --- GESTION DES VUES (MULTI-PAGES) --- */
+    .page-view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .page-view.active-view {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- CONTENEUR PRINCIPAL --- */
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      flex: 1;
+    }
+
+    .display-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 0.95;
+      background: transparent;
+      border: none;
+    }
+
+    /* --- 1. HOME PAGE --- */
+    .hero-section {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1fr;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+      margin-bottom: 60px;
+    }
+
+    .hero-stat {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 2.35rem;
+      line-height: 1.25;
+    }
+
+    .hero-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sunflower-logo {
+      width: 220px;
+      height: 220px;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.6));
+      transition: transform 0.6s ease;
+    }
+
+    .sunflower-logo:hover {
+      transform: rotate(15deg) scale(1.03);
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #f9eedc;
+    }
+
+    .brand-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 8px;
+      color: var(--gold);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .brand-edition {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: #f9eedc;
+      margin-top: 8px;
+    }
+
+    .home-grid-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: start;
+      margin-bottom: 70px;
+    }
+
+    .inschrijvingen-card {
+      position: relative;
+      background: transparent;
+    }
+
+    .inschrijvingen-card img {
+      width: 80%;
+      height: 225px;
+      object-fit: cover;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .inschrijvingen-overlay {
+      margin-top: -42px;
+      position: relative;
+      z-index: 2;
+      background: transparent;
+    }
+
+    .inschrijvingen-overlay h2 {
+      font-size: 4.2rem;
+      background: transparent;
+    }
+
+    .inschrijvingen-desc {
+      max-width: 390px;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      margin-top: 8px;
+      color: #f4e6d8;
+      background: transparent;
+    }
+
+    .arrow-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold);
+      background: transparent;
+      border: none;
+      font-size: 2.4rem;
+      font-weight: bold;
+      transition: transform 0.2s;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .arrow-link:hover {
+      transform: translateX(8px);
+    }
+
+    .fotos-preview-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      background: transparent;
+    }
+
+    .fotos-preview-card h2 {
+      font-size: 3.6rem;
+      margin-bottom: 10px;
+      background: transparent;
+    }
+
+    .fotos-preview-box {
+      position: relative;
+      width: 82%;
+    }
+
+    .fotos-preview-box img {
+      width: 100%;
+      height: 315px;
+      object-fit: cover;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .btn-pill {
+      background-color: var(--gold);
+      color: var(--text-dark);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      padding: 6px 28px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+      transition: background-color 0.2s, transform 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-pill:hover {
+      background-color: var(--gold-hover);
+      transform: scale(1.05);
+    }
+
+    .fotos-preview-box .btn-pill {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .fotos-preview-box .btn-pill:hover {
+      transform: translateX(-50%) scale(1.05);
+    }
+
+    .home-schedule-map {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 50px;
+      align-items: start;
+      margin-bottom: 70px;
+    }
+
+    .time-box-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .time-card {
+      background-color: var(--beige-card);
+      color: var(--text-dark);
+      border-radius: 26px;
+      padding: 28px 36px;
+      text-align: center;
+      width: 240px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .time-card .hour {
+      font-size: 3.8rem;
+      line-height: 1;
+    }
+
+    .time-card .down-arrow {
+      font-size: 2.8rem;
+      margin: 12px 0;
+    }
+
+    .time-card .end-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .time-card .plus-minus {
+      font-size: 1.2rem;
+      line-height: 1.1;
+    }
+
+    .btn-programma {
+      background-color: var(--beige-card);
+      color: var(--text-dark);
+      border: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.7rem;
+      padding: 8px 42px;
+      border-radius: 999px;
+      transition: filter 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-programma:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    .adres-about-col {
+      background: transparent;
+    }
+
+    .adres-about-col h2.adres-title {
+      font-size: 4.2rem;
+      margin-bottom: 8px;
+      background: transparent;
+    }
+
+    .map-embed {
+      width: 100%;
+      height: 220px;
+      border: 0;
+      border-radius: 6px;
+      margin-bottom: 36px;
+      background-color: #d9d0c5;
+    }
+
+    .about-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: transparent;
+    }
+
+    .about-row h3 {
+      font-size: 3.2rem;
+      margin-bottom: 8px;
+      background: transparent;
+    }
+
+    .about-row p {
+      font-size: 0.95rem;
+      line-height: 1.45;
+      max-width: 360px;
+      color: #f4e6d8;
+      background: transparent;
+    }
+
+    /* Home Sponsors Strip */
+    .home-sponsors-section {
+      position: relative;
+      margin: 40px 0 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .home-sponsors-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      position: relative;
+      width: 82%;
+    }
+
+    .sponsor-mini-card {
+      height: 150px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      padding: 16px;
+      text-align: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem;
+    }
+
+    .sponsor-mini-card.s1 {
+      background: #d99b43;
+      color: #3a1a04;
+    }
+
+    .sponsor-mini-card.s2 {
+      background: #e5e5e5;
+      color: #1d3b72;
+    }
+
+    .sponsor-mini-card.s3 {
+      background: #1c1008;
+      color: #c8a782;
+      border: 1px solid #3f2412;
+    }
+
+    .sponsors-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 6.5rem;
+      color: rgba(242, 167, 46, 0.58);
+      pointer-events: none;
+      letter-spacing: 2px;
+    }
+
+    .gold-divider {
+      width: 240px;
+      height: 4px;
+      background-color: var(--gold);
+      margin: 0 auto 60px;
+      border-radius: 2px;
+    }
+
+    /* Home Charity Block */
+    .home-charity-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .charity-left h2 {
+      font-size: 3.3rem;
+      margin-bottom: -14px;
+      position: relative;
+      z-index: 2;
+      background: transparent;
+    }
+
+    .amount-box {
+      background: linear-gradient(135deg, var(--orange-card-start), var(--orange-card-end));
+      padding: 36px 24px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      border-radius: 6px;
+    }
+
+    .amount-box .big-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 4.5rem;
+      color: var(--text-dark);
+    }
+
+    .amount-box .script-word {
+      font-family: 'Caveat', cursive;
+      font-size: 2.8rem;
+      color: rgba(255, 255, 255, 0.45);
+      position: absolute;
+      bottom: 6px;
+      right: 26px;
+    }
+
+    .charity-right {
+      text-align: center;
+      background: transparent;
+    }
+
+    .charity-right p {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      max-width: 360px;
+      margin: 0 auto 22px;
+      color: #f4e6d8;
+      background: transparent;
+    }
+
+    .charity-right .donate-prompt {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.65rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      background: transparent;
+    }
+
+    .btn-outline-white {
+      background-color: #ffffff;
+      color: var(--gold);
+      border: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 6px 34px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      display: inline-block;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn-outline-white:hover {
+      transform: scale(1.05);
+      background-color: #fff8eb;
+    }
+
+    /* --- 2. SPONSORS PAGE --- */
+    .sponsors-page {
+      text-align: center;
+    }
+
+    .sponsor-row-top {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .sponsor-box {
+      background-color: rgba(242, 167, 46, 0.08);
+      border: 2px solid rgba(242, 167, 46, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, background-color 0.2s;
+      border-radius: 6px;
+    }
+
+    .sponsor-box::before,
+    .sponsor-box::after {
+      content: '';
+      position: absolute;
+      width: 142%;
+      height: 1px;
+      background: rgba(242, 167, 46, 0.22);
+      pointer-events: none;
+    }
+
+    .sponsor-box::before {
+      transform: rotate(45deg);
+    }
+
+    .sponsor-box::after {
+      transform: rotate(-45deg);
+    }
+
+    .sponsor-box:hover {
+      transform: scale(1.05);
+      background-color: rgba(242, 167, 46, 0.16);
+    }
+
+    .sponsor-box.md { width: 135px; height: 135px; }
+    .sponsor-box.lg { width: 160px; height: 160px; }
+    .sponsor-box.xl { width: 195px; height: 195px; font-size: 1.5rem; }
+    .sponsor-box.sm { width: 75px; height: 75px; font-size: 0.95rem; }
+    .sponsor-box.xs { width: 65px; height: 65px; font-size: 0.85rem; }
+
+    .sponsors-huge-title {
+      font-size: clamp(4.5rem, 11vw, 9rem);
+      margin: 10px 0 24px;
+    }
+
+    .sponsor-row-bottom {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+
+    .sponsor-cta-text {
+      color: var(--gold);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1.35;
+      margin-bottom: 18px;
+    }
+
+    .btn-email-gold {
+      background-color: var(--gold);
+      color: var(--text-dark);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.45rem;
+      padding: 8px 24px;
+      display: inline-block;
+      border-radius: 6px;
+      transition: background-color 0.2s;
+    }
+
+    .btn-email-gold:hover {
+      background-color: var(--gold-hover);
+    }
+
+    /* --- 3. PROGRAMMA PAGE --- */
+    .programma-list {
+      max-width: 720px;
+      margin: 20px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .prog-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      align-items: center;
+      padding: 20px 30px;
+      border-radius: 6px;
+    }
+
+    .prog-row.highlight {
+      background-color: var(--beige-card);
+      color: var(--text-dark);
+    }
+
+    .prog-row.dark {
+      background-color: transparent;
+      color: var(--beige-card);
+    }
+
+    .prog-time {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 2.3rem;
+    }
+
+    .prog-desc {
+      text-align: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1.35;
+    }
+
+    /* --- 4. INSCHRIJVINGEN PAGE --- */
+    .inschrijvingen-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .inschrijvingen-header h1 {
+      font-size: clamp(4rem, 10vw, 7.8rem);
+      margin-bottom: 14px;
+    }
+
+    .inschrijvingen-header p {
+      color: var(--gold);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.35;
+    }
+
+    .inschrijvingen-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .form-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .form-group label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 2.2rem;
+      color: var(--gold);
+      min-width: 140px;
+    }
+
+    .form-input {
+      background-color: #ffffff;
+      border: 6px solid var(--gold);
+      height: 58px;
+      width: 100%;
+      max-width: 310px;
+      padding: 0 14px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      outline: none;
+      border-radius: 6px;
+    }
+
+    .select-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .form-select {
+      background-color: var(--bg-dark);
+      color: var(--gold);
+      border: 3px solid var(--gold);
+      padding: 8px 16px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .members-container {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .member-input {
+      background-color: #ffffff;
+      border: 4px solid var(--gold);
+      padding: 10px 14px;
+      font-size: 1rem;
+      max-width: 470px;
+      color: var(--text-dark);
+      font-weight: 600;
+      border-radius: 6px;
+    }
+
+    .collage-photos {
+      position: relative;
+      min-height: 360px;
+    }
+
+    .collage-photos .photo-top-right {
+      width: 65%;
+      height: 215px;
+      object-fit: cover;
+      margin-left: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .collage-photos .photo-bottom-left {
+      width: 68%;
+      height: 215px;
+      object-fit: cover;
+      margin-top: -110px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      border-radius: 6px;
+    }
+
+    /* --- 5. GOED DOEL / DONATIE PAGE --- */
+    .donatie-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 40px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .donatie-left {
+      text-align: center;
+    }
+
+    .donatie-left h1 {
+      font-size: 4.4rem;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .donatie-left p {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1.4;
+      max-width: 360px;
+      margin: 0 auto 30px;
+    }
+
+    .btn-doneren-huge {
+      background-color: #ffffff;
+      color: var(--gold);
+      border: 6px solid var(--gold);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 3rem;
+      padding: 6px 46px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      border-radius: 10px;
+    }
+
+    .btn-doneren-huge:hover {
+      transform: scale(1.05);
+    }
+
+    .donatie-amount-card {
+      background: linear-gradient(135deg, var(--orange-card-start), var(--orange-card-end));
+      padding: 70px 30px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.5);
+      border-radius: 8px;
+    }
+
+    .donatie-amount-card .big-amount {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(4.5rem, 8vw, 6.8rem);
+      color: var(--text-dark);
+    }
+
+    .donatie-amount-card .script-style {
+      font-family: 'Caveat', cursive;
+      font-size: 4rem;
+      color: rgba(255, 255, 255, 0.45);
+      position: absolute;
+      bottom: 12px;
+      right: 34px;
+    }
+
+    /* --- 6. FOTOS PAGE --- */
+    .gallery-wrapper {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .gallery-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(7rem, 22vw, 18rem);
+      color: rgba(242, 167, 46, 0.72);
+      z-index: 2;
+      pointer-events: none;
+      letter-spacing: 4px;
+    }
+
+    .gallery-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .gallery-row-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .gallery-item {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.25s, filter 0.25s;
+      border-radius: 6px;
+    }
+
+    .gallery-row-5 .gallery-item {
+      height: 190px;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+      filter: brightness(1.12);
+    }
+
+    .photographer-credit {
+      text-align: center;
+      color: var(--gold);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-top: 28px;
+    }
+
+    /* --- 7. VERHAAL PAGE --- */
+    .verhaal-header {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .verhaal-header h1 {
+      font-size: clamp(4.5rem, 11vw, 8.2rem);
+    }
+
+    .verhaal-header p {
+      color: var(--beige-card);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .verhaal-intro {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1.25rem;
+      max-width: 560px;
+      margin-bottom: 45px;
+      line-height: 1.4;
+    }
+
+    .verhaal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px 60px;
+      margin-bottom: 40px;
+    }
+
+    .verhaal-item h2 {
+      color: var(--gold);
+      font-size: 1.9rem;
+      margin-bottom: 12px;
+    }
+
+    .verhaal-item p {
+      color: var(--beige-card);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .verhaal-footer-action {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-square-gold {
+      background-color: var(--gold);
+      color: var(--text-dark);
+      border: none;
+      font-weight: 800;
+      padding: 12px 22px;
+      font-size: 0.95rem;
+      transition: background-color 0.2s;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-square-gold:hover {
+      background-color: var(--gold-hover);
+    }
+
+    /* --- 8. TEAM LEDEN PAGE --- */
+    .team-title {
+      text-align: center;
+      font-size: clamp(4.5rem, 11vw, 8.2rem);
+      margin-bottom: 45px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      align-items: end;
+    }
+
+    .polaroid-card {
+      background-color: #f4f4f4;
+      padding: 14px 14px 20px;
+      color: #111111;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s;
+      border-radius: 6px;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-6px) rotate(-1deg);
+    }
+
+    .polaroid-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      margin-bottom: 14px;
+      border-radius: 4px;
+    }
+
+    .polaroid-card span {
+      font-family: 'Caveat', cursive;
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+
+    .daimy-badge {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 3rem;
+      color: #e8e8e8;
+      text-align: center;
+      padding-bottom: 10px;
+    }
+
+    /* --- 9. ERROR 404 PAGE --- */
+    .error-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 65vh;
+    }
+
+    .error-code {
+      font-size: clamp(6rem, 16vw, 13rem);
+      margin-bottom: 10px;
+    }
+
+    .error-msg {
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      margin-bottom: 30px;
+    }
+
+    /* --- FOOTER --- */
+    .footer {
+      background-color: var(--gold);
+      color: var(--text-dark);
+      padding: 22px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: auto;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-logo-box {
+      background-color: var(--bg-dark);
+      color: #f9eedc;
+      border: none;
+      padding: 12px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .footer-logo-box svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 4px;
+    }
+
+    .footer-logo-box span {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .footer-logo-box small {
+      font-size: 0.55rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      align-items: flex-start;
+    }
+
+    .footer-links button {
+      background: transparent;
+      border: none;
+      color: var(--text-dark);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .footer-links button:hover,
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .footer-right button {
+      background: transparent;
+      border: none;
+      color: var(--text-dark);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .footer-right button:hover {
+      text-decoration: underline;
+    }
+
+    /* --- MODALS & TOAST NOTIFICATION --- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--bg-dark);
+      border: 4px solid var(--gold);
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-box h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .preset-amounts {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .preset-btn {
+      background: var(--beige-card);
+      color: var(--text-dark);
+      border: none;
+      padding: 8px 16px;
+      font-weight: 800;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      background: var(--gold);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border: 4px solid var(--gold);
+      border-radius: 8px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--gold);
+      color: var(--text-dark);
+      border: 3px solid var(--bg-dark);
+      padding: 16px 24px;
+      border-radius: 12px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      z-index: 2000;
+      display: none;
+      max-width: 360px;
+    }
+
+    .toast-banner.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 900px) {
+      .navbar {
+        padding: 14px 20px;
+        gap: 16px;
+      }
+
+      .hero-section,
+      .home-grid-top,
+      .home-schedule-map,
+      .home-charity-block,
+      .inschrijvingen-content,
+      .donatie-grid,
+      .verhaal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-row-5 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-row-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .sponsors-watermark {
+        font-size: 4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRE DE NAVIGATION PRINCIPALE -->
+  <header class="navbar">
+    <button type="button" class="nav-link active" data-page="home">home</button>
+    <button type="button" class="nav-link" data-page="sponsors">sponsors</button>
+    <button type="button" class="nav-link" data-page="inschrijvingen">inschrijvingen</button>
+    <button type="button" class="nav-link" data-page="goed-doel">goed doel</button>
+    <button type="button" class="nav-link" data-page="fotos">foto's</button>
+  </header>
+
+  <!-- =========================================================
+       PAGE 1 : HOME
+       ========================================================= -->
+  <div id="view-home" class="page-view active-view">
+    <main class="container">
+      <!-- HERO SECTION -->
+      <section class="hero-section">
+        <div class="hero-stat">
+          vorig jaar<br>+ 400<br>bezoekers
+        </div>
+
+        <div class="hero-center">
+          <!-- Logo Tournesol détaillé fidèle à la maquette -->
+          <svg class="sunflower-logo" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="petalGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="20%" stop-color="#f7b733"/>
+                <stop offset="85%" stop-color="#e68a1e"/>
+                <stop offset="100%" stop-color="#b85d0b"/>
+              </radialGradient>
+              <radialGradient id="centerGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#291001"/>
+                <stop offset="65%" stop-color="#4d1f05"/>
+                <stop offset="100%" stop-color="#873e12"/>
+              </radialGradient>
+            </defs>
+            <g transform="translate(110,110)">
+              <g fill="url(#petalGrad)" stroke="#291001" stroke-width="1.5">
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(0)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(18)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(36)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(54)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(72)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(90)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(108)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(126)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(144)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(162)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(180)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(198)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(216)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(234)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(252)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(270)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(288)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(306)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(324)"/>
+                <path d="M0,-98 C10,-72 12,-50 0,-35 C-12,-50 -10,-72 0,-98 Z" transform="rotate(342)"/>
+              </g>
+              <g fill="#f9c851" stroke="#3b1704" stroke-width="1.2" transform="rotate(9)">
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(0)"/>
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(20)"/>
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(40)"/>
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(60)"/>
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(80)"/>
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(100)"/>
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(120)"/>
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(140)"/>
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(160)"/>
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(180)"/>
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(200)"/>
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(220)"/>
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(240)"/>
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(260)"/>
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(280)"/>
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(300)"/>
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(320)"/>
+                <path d="M0,-82 C8,-60 10,-42 0,-30 C-10,-42 -8,-60 0,-82 Z" transform="rotate(340)"/>
+              </g>
+              <circle r="40" fill="url(#centerGrad)" stroke="#f2a72e" stroke-width="2.5"/>
+              <circle r="28" fill="none" stroke="#a6521b" stroke-width="2" stroke-dasharray="3,4"/>
+              <circle r="18" fill="none" stroke="#c9712c" stroke-width="2" stroke-dasharray="2,3"/>
+            </g>
+          </svg>
+
+          <h1 class="brand-title">DE NACHT VAN</h1>
+          <p class="brand-subtitle">DE ZONNEPIT</p>
+          <p class="brand-edition">15 de editie</p>
+        </div>
+
+        <div class="hero-stat">
+          en 22 teams !
+        </div>
+      </section>
+
+      <!-- INSCHRIJVINGEN & FOTO'S PREVIEW -->
+      <section class="home-grid-top">
+        <div class="inschrijvingen-card">
+          <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=700&q=80" alt="Bezoeker met pintjes">
+          <div class="inschrijvingen-overlay">
+            <h2 class="display-title">inschrijvingen</h2>
+            <p class="inschrijvingen-desc">
+              Het inschrijvingsgeld dient online te worden voldaan. U kunt uw betaling eenvoudig en veilig uitvoeren via ons online betalingsplatform om uw inschrijving definitief te maken.
+              <button type="button" class="arrow-link" data-page="inschrijvingen" title="Ga naar inschrijvingen">&#8594;</button>
+            </p>
+          </div>
+        </div>
+
+        <div class="fotos-preview-card">
+          <h2 class="display-title">Foto's</h2>
+          <div class="fotos-preview-box">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80" alt="Vrienden eten samen">
+            <button type="button" class="btn-pill" data-page="fotos">toon meer</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- HORAIRE, ADRES & ABOUT US -->
+      <section class="home-schedule-map">
+        <div class="time-box-wrapper">
+          <div class="time-card">
+            <div class="hour">18:00</div>
+            <div class="down-arrow">&#8595;</div>
+            <div class="end-row">
+              <div class="plus-minus">+<br>-</div>
+              <div class="hour">23:30</div>
+            </div>
+          </div>
+          <button type="button" class="btn-programma" data-page="programma">programma</button>
+        </div>
+
+        <div class="adres-about-col">
+          <h2 class="display-title adres-title">Adres</h2>
+          <iframe
+            class="map-embed"
+            title="Locatie De Nacht van de Zonnepit"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=4.345%2C50.840%2C4.365%2C50.852&amp;layer=mapnik&amp;marker=50.846%2C4.355"
+            loading="lazy">
+          </iframe>
+
+          <div class="about-row">
+            <div>
+              <h3 class="display-title">About us</h3>
+              <p>
+                Eén avond samen eten, spelen en geven. Alles wat we ophalen gaat naar vzw Lichtpuntje, tegen eenzaamheid bij ouderen.
+              </p>
+            </div>
+            <button type="button" class="arrow-link" data-page="verhaal" title="Lees ons verhaal">&#8594;</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPONSORS BANNER -->
+      <section class="home-sponsors-section">
+        <div class="home-sponsors-cards">
+          <div class="sponsor-mini-card s1">HAPPY ST. PATRICK'S DAY</div>
+          <div class="sponsor-mini-card s2">U-PROTEC<br><small style="font-size: 0.75rem; letter-spacing: 1px;">CABLE TRAY | EARTHING | TRADING</small></div>
+          <div class="sponsor-mini-card s3">BOSTON PUBLIC LIBRARY</div>
+          <div class="sponsors-watermark">sponsors</div>
+        </div>
+        <button type="button" class="arrow-link" data-page="sponsors" title="Bekijk alle sponsors">&#8594;</button>
+      </section>
+
+      <div class="gold-divider"></div>
+
+      <!-- VZW LICHTPUNT -->
+      <section class="home-charity-block">
+        <div class="charity-left">
+          <h2 class="display-title">vzw lichtpunt</h2>
+          <div class="amount-box">
+            <span class="big-num home-live-total">20.539</span>
+            <span class="script-word">Style</span>
+          </div>
+        </div>
+
+        <div class="charity-right">
+          <p>
+            vzw Lichtpuntje zet zich in tegen eenzaamheid bij ouderen in onze regio. Eenzaamheid blijft vaak onzichtbaar. Wie alleen is, zegt dat zelden zelf. Daarom is het goed dat er een organisatie is die er mee bezig is.
+          </p>
+          <div class="donate-prompt">wil je ook doneren</div>
+          <button type="button" class="btn-outline-white" data-page="goed-doel">klik hier</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       PAGE 2 : SPONSORS
+       ========================================================= -->
+  <div id="view-sponsors" class="page-view">
+    <main class="container sponsors-page">
+      <div class="sponsor-row-top">
+        <div class="sponsor-box md">Sponsor 1</div>
+        <div class="sponsor-box lg">Sponsor 2</div>
+        <div class="sponsor-box xl">Hoofdsponsor</div>
+        <div class="sponsor-box lg">Sponsor 3</div>
+        <div class="sponsor-box md">Sponsor 4</div>
+      </div>
+
+      <h1 class="display-title sponsors-huge-title">sponsors</h1>
+
+      <div class="sponsor-row-bottom">
+        <div class="sponsor-box xs">Partner</div>
+        <div class="sponsor-box xs">Partner</div>
+        <div class="sponsor-box sm">Partner</div>
+        <div class="sponsor-box sm">Partner</div>
+        <div class="sponsor-box sm">Partner</div>
+        <div class="sponsor-box xs">Partner</div>
+        <div class="sponsor-box xs">Partner</div>
+      </div>
+
+      <p class="sponsor-cta-text">
+        Neem contact met ons op. We bespreken samen wat de mogelijkheden zijn en<br>
+        waar je naam of logo op de site komt.
+      </p>
+
+      <a href="mailto:info@nachtvanzonnepit.be" class="btn-email-gold">info@nachtvanzonnepit.be</a>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       PAGE 3 : PROGRAMMA
+       ========================================================= -->
+  <div id="view-programma" class="page-view">
+    <main class="container">
+      <div class="programma-list">
+        <div class="prog-row highlight">
+          <div class="prog-time">18.00</div>
+          <div class="prog-desc">
+            De deuren gaan open.<br>
+            Je ploeg wordt aan de tafel gezet.
+          </div>
+        </div>
+
+        <div class="prog-row dark">
+          <div class="prog-time">18.45</div>
+          <div class="prog-desc">
+            We eten samen.
+          </div>
+        </div>
+
+        <div class="prog-row highlight">
+          <div class="prog-time">20.00</div>
+          <div class="prog-desc">
+            Het programma voor de ploegen begint.<br>
+            We spelen aan tafel en op het podium.
+          </div>
+        </div>
+
+        <div class="prog-row dark">
+          <div class="prog-time">21.30</div>
+          <div class="prog-desc">
+            Muziek en een vrij moment om te<br>
+            praten, te dansen of iets te drinken.
+          </div>
+        </div>
+
+        <div class="prog-row highlight">
+          <div class="prog-time">22.30</div>
+          <div class="prog-desc">
+            We maken de opbrengst van de avond<br>
+            bekend.
+          </div>
+        </div>
+
+        <div class="prog-row dark">
+          <div class="prog-time">22.30</div>
+          <div class="prog-desc">
+            Einde van de avond.
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       PAGE 4 : INSCHRIJVINGEN
+       ========================================================= -->
+  <div id="view-inschrijvingen" class="page-view">
+    <main class="container">
+      <div class="inschrijvingen-header">
+        <h1 class="display-title">inschrijvingen</h1>
+        <p>
+          Een ploeg bestaat uit vrienden, familie of collega's die samen aan de avond deelnemen. Via deze pagina laat je ons weten wie er komt en met wie. Zo kunnen wij de tafels op voorhand indelen.
+        </p>
+      </div>
+
+      <div class="inschrijvingen-content">
+        <form id="inschrijving-form">
+          <div class="form-group">
+            <label for="email">e-mail</label>
+            <input type="email" id="email" class="form-input" required placeholder="naam@voorbeeld.be">
+          </div>
+
+          <div class="form-group">
+            <label for="tel">tel - nr</label>
+            <input type="tel" id="tel" class="form-input" required placeholder="04XX XX XX XX">
+          </div>
+
+          <div class="form-group">
+            <label for="aantal-leden">aantal leden</label>
+            <div class="select-wrapper">
+              <select id="aantal-leden" class="form-select">
+                <option value="2">2 leden</option>
+                <option value="3">3 leden</option>
+                <option value="4" selected>4 leden</option>
+                <option value="5">5 leden</option>
+                <option value="6">6 leden</option>
+                <option value="8">8 leden</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Champs dynamiques générés en JS -->
+          <div id="members-container" class="members-container"></div>
+
+          <div style="margin-top: 28px;">
+            <button type="submit" class="btn-pill" style="font-size: 1.5rem; padding: 10px 34px;">
+              inschrijving bevestigen &#8594;
+            </button>
+          </div>
+        </form>
+
+        <div class="collage-photos">
+          <img class="photo-top-right" src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=700&q=80" alt="Vrienden toasten">
+          <img class="photo-bottom-left" src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=80" alt="Gezellige avond aan tafel">
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       PAGE 5 : GOED DOEL / DONATIE
+       ========================================================= -->
+  <div id="view-goed-doel" class="page-view">
+    <main class="container">
+      <div class="donatie-grid">
+        <div class="donatie-left">
+          <h1 class="display-title">vzw lichtpunt</h1>
+          <p>
+            vzw Lichtpuntje zet zich in tegen eenzaamheid bij ouderen in onze regio. Eenzaamheid blijft vaak onzichtbaar. Wie alleen is, zegt dat zelden zelf. Daarom is het goed dat er een organisatie is die er mee bezig is.
+          </p>
+          <button type="button" id="open-donate-modal" class="btn-doneren-huge">doneren</button>
+        </div>
+
+        <div class="donatie-amount-card">
+          <span id="total-raised-amount" class="big-amount">20.539 $</span>
+          <span class="script-style">Style</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       PAGE 6 : FOTO'S
+       ========================================================= -->
+  <div id="view-fotos" class="page-view">
+    <main class="container">
+      <div class="gallery-wrapper">
+        <div class="gallery-watermark">fotos</div>
+
+        <!-- Ligne 1 : 3 photos -->
+        <div class="gallery-row-3">
+          <img class="gallery-item" src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=600&q=80" alt="Avond sfeer">
+          <img class="gallery-item" src="https://images.unsplash.com/photo-1532634922-8fe0b757fb13?auto=format&fit=crop&w=600&q=80" alt="Klinken op de avond">
+          <img class="gallery-item" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" alt="Vriendengroep">
+        </div>
+
+        <!-- Ligne 2 : 5 photos -->
+        <div class="gallery-row-5">
+          <img class="gallery-item" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=500&q=80" alt="Feest">
+          <img class="gallery-item" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=500&q=80" alt="Bier">
+          <img class="gallery-item" src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=500&q=80" alt="Tafel">
+          <img class="gallery-item" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80" alt="Eten">
+          <img class="gallery-item" src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=500&q=80" alt="Samen">
+        </div>
+
+        <!-- Ligne 3 : 5 photos -->
+        <div class="gallery-row-5">
+          <img class="gallery-item" src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=500&q=80" alt="Gezelligheid">
+          <img class="gallery-item" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=500&q=80" alt="Gerechten">
+          <img class="gallery-item" src="https://images.unsplash.com/photo-1575444758702-4a6b9222336e?auto=format&fit=crop&w=500&q=80" alt="Glazen">
+          <img class="gallery-item" src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=500&q=80" alt="Publiek">
+          <img class="gallery-item" src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=500&q=80" alt="Tap">
+        </div>
+
+        <!-- Ligne 4 : 3 photos -->
+        <div class="gallery-row-3">
+          <img class="gallery-item" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=600&q=80" alt="Proost">
+          <img class="gallery-item" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80" alt="Diner">
+          <img class="gallery-item" src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=600&q=80" alt="Nacht">
+        </div>
+      </div>
+
+      <p class="photographer-credit">fotograaf : lehanejoahim@gmail.com</p>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       PAGE 7 : HET VERHAAL (ABOUT US)
+       ========================================================= -->
+  <div id="view-verhaal" class="page-view">
+    <main class="container">
+      <div class="verhaal-header">
+        <h1 class="display-title">het verhaal</h1>
+        <p>Het verhaal van de Nacht van Zonnepit</p>
+      </div>
+
+      <p class="verhaal-intro">
+        Vijftien jaar geleden begon het op een terras. Vandaag komt er een heel dorp op af.
+      </p>
+
+      <div class="verhaal-grid">
+        <div class="verhaal-item">
+          <h2>Hoe het begon</h2>
+          <p>
+            Vijftien jaar geleden zaten een paar mensen op het terras van café De Zonnepit in Zonnedorp. Een buurman had het moeilijk en ze wilden iets doen. Ze zamelden geld in, met niet meer dan een paar tafels en veel goede wil. Dat was de eerste Nacht van Zonnepit.<br>
+            Het café bestaat niet meer. De naam is gebleven.
+          </p>
+        </div>
+
+        <div class="verhaal-item">
+          <h2>Hoe het groeide</h2>
+          <p>
+            Elk jaar werd de avond een stukje groter. Vorig jaar kwamen meer dan 400 bezoekers en deden 22 ploegen mee. Wat klein begon als een gebaar voor één buurman, is een vaste afspraak geworden voor Zonnedorp en de omgeving.
+          </p>
+        </div>
+
+        <div class="verhaal-item">
+          <h2>Waarvoor we het doen</h2>
+          <p>
+            Elk jaar kiezen we een ander lokaal goed doel. De opbrengst van de avond gaat daar naartoe. Dit jaar, de vijftiende keer, is dat vzw Lichtpuntje, die zich inzet tegen eenzaamheid bij ouderen in onze regio.
+          </p>
+        </div>
+
+        <div class="verhaal-item">
+          <h2>Wie het organiseert</h2>
+          <p>
+            Feestcomité Nacht van Zonnepit vzw is een groep vrijwilligers uit Zonnedorp. Wij zorgen voor de zaal, het eten, de muziek en het programma. Jij zorgt, met je ploeg, voor de sfeer.
+          </p>
+        </div>
+      </div>
+
+      <div class="verhaal-footer-action">
+        <button type="button" class="btn-square-gold" data-page="inschrijvingen">verder inschrijven</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       PAGE 8 : TEAM LEDEN
+       ========================================================= -->
+  <div id="view-team" class="page-view">
+    <main class="container">
+      <h1 class="display-title team-title">team leden</h1>
+
+      <div class="team-grid">
+        <div class="polaroid-card">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&q=80" alt="joachim">
+          <span>joachim</span>
+        </div>
+
+        <div class="polaroid-card">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Mbappe">
+          <span>Mbappe</span>
+        </div>
+
+        <div class="polaroid-card">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80" alt="Cherry">
+          <span>Cherry</span>
+        </div>
+
+        <div class="daimy-badge">
+          Daimy
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       PAGE 9 : ERROR 404
+       ========================================================= -->
+  <div id="view-404" class="page-view">
+    <main class="container error-container">
+      <h1 class="display-title error-code">ERROR 404.</h1>
+      <p class="display-title error-msg">deze pagina is niet berijkbaar</p>
+      <button type="button" class="btn-pill" data-page="home" style="font-size: 1.4rem; padding: 10px 32px;">terug naar home</button>
+    </main>
+  </div>
+
+  <!-- FOOTER COMMUN (Masqué sur la page 404) -->
+  <footer id="main-footer" class="footer">
+    <div class="footer-left">
+      <button type="button" class="footer-logo-box" data-page="home">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="75" fill="#f2a72e"/>
+          <circle cx="100" cy="100" r="35" fill="#291001"/>
+        </svg>
+        <span>DE NACHT VAN</span>
+        <small>DE ZONNEPIT</small>
+      </button>
+      <div class="footer-links">
+        <a href="mailto:info@nachtvanzonnepit.be">info@nachtvanzonnepit.be.</a>
+        <a href="tel:0497369486">0497 36 94 86</a>
+        <button type="button" data-page="404">privacy policy</button>
+        <button type="button" data-page="404">cookies</button>
+      </div>
+    </div>
+
+    <div class="footer-right">
+      <button type="button" data-page="team">team leden</button>
+      <span style="font-size: 1.6rem;">&#127803;</span>
+    </div>
+  </footer>
+
+  <!-- POP-UP DONATION INTERACTIF -->
+  <div id="donate-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <button type="button" id="close-donate-modal" class="modal-close">&times;</button>
+      <h3>Steun vzw Lichtpuntje</h3>
+      <div class="preset-amounts">
+        <button type="button" class="preset-btn" data-amount="10">10 $</button>
+        <button type="button" class="preset-btn" data-amount="25">25 $</button>
+        <button type="button" class="preset-btn" data-amount="50">50 $</button>
+        <button type="button" class="preset-btn" data-amount="100">100 $</button>
+      </div>
+      <input type="number" id="custom-donation-amount" class="form-input" value="25" min="1" style="margin-bottom: 20px; text-align: center;">
+      <br>
+      <button type="button" id="confirm-donate-btn" class="btn-pill" style="font-size: 1.4rem; padding: 10px 30px;">Nu doneren</button>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX GALERIE PHOTO -->
+  <div id="lightbox-modal" class="modal-backdrop">
+    <button type="button" id="close-lightbox" class="modal-close">&times;</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="Vergrote foto">
+  </div>
+
+  <!-- MESSAGE DE CONFIRMATION -->
+  <div id="toast-banner" class="toast-banner"></div>
+
+  <script>
+    // Fonction globale de navigation accessible partout
+    window.navigateTo = function(pageId) {
+      const allViews = document.querySelectorAll('.page-view');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const mainFooter = document.getElementById('main-footer');
+
+      allViews.forEach((view) => {
+        view.classList.remove('active-view');
+      });
+
+      const targetView = document.getElementById('view-' + pageId);
+      if (targetView) {
+        targetView.classList.add('active-view');
+      }
+
+      navLinks.forEach((link) => {
+        if (link.dataset.page === pageId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      if (mainFooter) {
+        mainFooter.style.display = pageId === '404' ? 'none' : 'flex';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    (function initApp() {
+      // Délégation d'événements globale pour tous les éléments ayant data-page
+      document.addEventListener('click', (e) => {
+        const pageTrigger = e.target.closest('[data-page]');
+        if (pageTrigger) {
+          e.preventDefault();
+          const targetPage = pageTrigger.getAttribute('data-page');
+          if (targetPage) {
+            window.navigateTo(targetPage);
+          }
+        }
+      });
+
+      // Toast notification
+      const toastBanner = document.getElementById('toast-banner');
+      let toastTimeout;
+      const showMessage = (text) => {
+        if (!toastBanner) return;
+        toastBanner.textContent = text;
+        toastBanner.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBanner.classList.remove('show');
+        }, 4500);
+      };
+
+      // 1. Formulaire d'inscription dynamique
+      const aantalSelect = document.getElementById('aantal-leden');
+      const membersContainer = document.getElementById('members-container');
+      const inschrijvingForm = document.getElementById('inschrijving-form');
+
+      if (aantalSelect && membersContainer) {
+        const renderMemberInputs = (count) => {
+          membersContainer.innerHTML = '';
+          for (let i = 1; i <= count; i++) {
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.required = true;
+            input.placeholder = 'Naam lid ' + i;
+            input.className = 'member-input';
+            membersContainer.appendChild(input);
+          }
+        };
+
+        renderMemberInputs(parseInt(aantalSelect.value, 10) || 4);
+
+        aantalSelect.addEventListener('change', (e) => {
+          renderMemberInputs(parseInt(e.target.value, 10) || 4);
+        });
+      }
+
+      if (inschrijvingForm) {
+        inschrijvingForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = document.getElementById('email').value;
+          const leden = aantalSelect ? aantalSelect.value : '4';
+          showMessage('Bedankt! Inschrijving voor ' + leden + ' leden (' + email + ') geregistreerd.');
+          inschrijvingForm.reset();
+          if (aantalSelect) {
+            aantalSelect.value = '4';
+            aantalSelect.dispatchEvent(new Event('change'));
+          }
+        });
+      }
+
+      // 2. Simulateur de dons (vzw Lichtpuntje)
+      const openDonateBtn = document.getElementById('open-donate-modal');
+      const donateModal = document.getElementById('donate-modal');
+      const closeDonateBtn = document.getElementById('close-donate-modal');
+      const confirmDonateBtn = document.getElementById('confirm-donate-btn');
+      const customAmountInput = document.getElementById('custom-donation-amount');
+      const totalDisplay = document.getElementById('total-raised-amount');
+      const homeLiveTotals = document.querySelectorAll('.home-live-total');
+      const presetBtns = document.querySelectorAll('.preset-btn');
+
+      let currentTotal = 20539;
+
+      if (openDonateBtn && donateModal) {
+        openDonateBtn.addEventListener('click', () => {
+          donateModal.classList.add('open');
+        });
+
+        if (closeDonateBtn) {
+          closeDonateBtn.addEventListener('click', () => {
+            donateModal.classList.remove('open');
+          });
+        }
+
+        donateModal.addEventListener('click', (e) => {
+          if (e.target === donateModal) {
+            donateModal.classList.remove('open');
+          }
+        });
+
+        presetBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (customAmountInput) {
+              customAmountInput.value = btn.dataset.amount;
+            }
+          });
+        });
+
+        if (confirmDonateBtn && customAmountInput) {
+          confirmDonateBtn.addEventListener('click', () => {
+            const added = parseInt(customAmountInput.value, 10);
+            if (!isNaN(added) && added > 0) {
+              currentTotal += added;
+              const formatted = currentTotal.toLocaleString('nl-BE');
+              if (totalDisplay) totalDisplay.textContent = formatted + ' $';
+              homeLiveTotals.forEach((el) => (el.textContent = formatted));
+              donateModal.classList.remove('open');
+              showMessage('Hartelijk dank voor uw donatie van ' + added + ' $ aan vzw Lichtpuntje!');
+            }
+          });
+        }
+      }
+
+      // 3. Galerie photo Lightbox
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      const lightboxModal = document.getElementById('lightbox-modal');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const closeLightbox = document.getElementById('close-lightbox');
+
+      if (galleryItems.length > 0 && lightboxModal && lightboxImg) {
+        galleryItems.forEach((img) => {
+          img.addEventListener('click', () => {
+            lightboxImg.src = img.src;
+            lightboxModal.classList.add('open');
+          });
+        });
+
+        if (closeLightbox) {
+          closeLightbox.addEventListener('click', () => {
+            lightboxModal.classList.remove('open');
+          });
+        }
+
+        lightboxModal.addEventListener('click', (e) => {
+          if (e.target === lightboxModal) {
+            lightboxModal.classList.remove('open');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
